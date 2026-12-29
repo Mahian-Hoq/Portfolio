@@ -7,6 +7,10 @@ category: AI & ML
 tools:
   - Python
   - NumPy
+problem: TODO
+approach: Decision Trees, SVM, and KNN implemented in NumPy.
+role: TODO
+result: TODO
 ---
 
 ## Problem

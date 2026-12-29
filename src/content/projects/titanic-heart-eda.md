@@ -8,6 +8,10 @@ tools:
   - Pandas
   - Matplotlib
   - Seaborn
+problem: TODO
+approach: Exploratory data analysis using Pandas, Matplotlib, and Seaborn.
+role: TODO
+result: TODO
 ---
 
 ## Problem

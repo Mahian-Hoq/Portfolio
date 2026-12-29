@@ -5,6 +5,10 @@ featured: false
 order: 3
 category: AI & ML
 tools: []
+problem: Object detection in outdoor scenes.
+approach: TODO
+role: TODO
+result: Thesis defended; manuscript in preparation.
 ---
 
 ## Problem

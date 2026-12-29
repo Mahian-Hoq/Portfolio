@@ -10,6 +10,10 @@ tools:
   - Node.js
   - Supabase
   - Cloudinary
+problem: TODO
+approach: TODO
+role: TODO
+result: TODO
 ---
 
 ## Problem

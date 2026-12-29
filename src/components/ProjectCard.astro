@@ -17,6 +17,7 @@ const { title, description, category, tools, live } = project.data;
   </div>
   <h3>{title}</h3>
   <p>{description}</p>
+  <a class="card-link" href={`/projects/${project.id}/`}>View project <span aria-hidden="true">↗</span></a>
   {tools.length > 0 && (
     <ul class="tag-list project-tools" aria-label="Tools">
       {tools.map((tool) => <li>{tool}</li>)}

@@ -9,6 +9,11 @@ tools:
   - LangChain
   - Sentence Transformers
   - Groq
+problem: TODO
+approach: >-
+  Used PyMuPDF to extract thesis documents into 516 chunks with hierarchical metadata. Combined FAISS and BM25 retrieval using RRF; an LLM agent answers, refines, or expands the retrieved context.
+role: TODO
+result: TODO
 ---
 
 ## Problem

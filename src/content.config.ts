@@ -10,10 +10,14 @@ const projects = defineCollection({
     featured: z.boolean(),
     order: z.number().int(),
     category: z.enum(['AI & ML', 'Software']),
-    video: z.string().url().optional(),
+    video: z.string().optional(),
     github: z.string().url().optional(),
     live: z.string().url().optional(),
     tools: z.array(z.string()),
+    problem: z.string().optional(),
+    approach: z.string().optional(),
+    role: z.string().optional(),
+    result: z.string().optional(),
   }),
 });
 

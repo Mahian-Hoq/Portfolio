@@ -7,6 +7,10 @@ category: AI & ML
 tools:
   - Python
   - Scikit-learn
+problem: TODO
+approach: EDA and GridSearchCV; XGBoost had the best F1 score among evaluated models.
+role: TODO
+result: TODO
 ---
 
 ## Problem

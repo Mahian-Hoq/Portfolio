@@ -7,6 +7,10 @@ category: Software
 tools:
   - Java
   - MySQL
+problem: TODO
+approach: Role dashboards, automated fares, and tickets.
+role: TODO
+result: TODO
 ---
 
 ## Problem

@@ -8,6 +8,10 @@ tools:
   - Python
   - Tkinter
   - Fernet
+problem: TODO
+approach: Fernet file encryption with user accounts.
+role: TODO
+result: TODO
 ---
 
 ## Problem
