@@ -1,6 +1,6 @@
 ---
 title: Machine Learning Algorithms from Scratch
-description: NumPy implementations of Decision Trees, SVM, and KNN.
+description: Decision Trees, SVM, and KNN implemented with NumPy.
 featured: false
 order: 7
 category: AI & ML

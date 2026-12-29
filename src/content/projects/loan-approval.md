@@ -1,6 +1,6 @@
 ---
 title: Loan Approval Prediction
-description: Loan approval prediction with exploratory analysis and model selection.
+description: EDA and GridSearchCV; XGBoost had the best F1 score among evaluated models.
 featured: false
 order: 4
 category: AI & ML

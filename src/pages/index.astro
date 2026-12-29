@@ -1,23 +1,206 @@
 ---
 import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import RagPipeline from '../components/RagPipeline.astro';
+import { profile } from '../data/profile';
+import { skills } from '../data/skills';
+import { education } from '../data/education';
+import { certificates } from '../data/certificates';
 
-const projects = await getCollection('projects');
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featuredProject = projects.find((project) => project.data.featured);
+const otherProjects = projects.filter((project) => !project.data.featured);
+const skillGroups = [
+  { title: 'Languages', items: skills.languages },
+  { title: 'Machine learning', items: skills.machineLearning },
+  { title: 'Data tools', items: skills.data },
+  { title: 'LLM & RAG', items: skills.llmAndRag },
+  { title: 'Development', items: skills.development },
+];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="Portfolio of Mahian Hoq Mozumder, junior AI engineer." />
-    <title>Mahian Hoq Mozumder | Portfolio</title>
-  </head>
-  <body>
-    <main>
-      <h1>Mahian Hoq Mozumder</h1>
-      <p>Junior AI Engineer, LLM &amp; RAG applications and machine learning.</p>
-      {featuredProject && <p>Featured project: {featuredProject.data.title}</p>}
-    </main>
-  </body>
-</html>
+<BaseLayout title={`${profile.name} | Junior AI Engineer`} description={profile.headline}>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top" aria-label={`${profile.name}, home`}>MH<span>.</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+        <span data-theme-label>Light theme</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <Hero profile={profile} />
+
+    </div>
+
+    <section class="pipeline-section" aria-labelledby="pipeline-title">
+      <div class="wrap">
+        <div class="section-heading compact-heading">
+          <p class="eyebrow">A closer look</p>
+          <h2 id="pipeline-title">How the RAG system works</h2>
+        </div>
+        <RagPipeline />
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2 id="projects-title">Projects</h2>
+          </div>
+          <div class="project-filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-button" data-filter="AI & ML" aria-pressed="false">AI &amp; ML</button>
+            <button type="button" class="filter-button" data-filter="Software" aria-pressed="false">Software</button>
+          </div>
+        </div>
+
+        {featuredProject && (
+          <div class="featured-project">
+            <p class="eyebrow">Featured project</p>
+            <ProjectCard project={featuredProject} featured={true} />
+          </div>
+        )}
+
+        <div class="project-grid" data-project-grid>
+          {otherProjects.map((project) => <ProjectCard project={project} />)}
+        </div>
+        <p class="filter-empty" data-filter-empty hidden>No projects in this category yet.</p>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <p class="eyebrow">Tools &amp; methods</p>
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="skills-grid">
+          {skillGroups.map((group) => (
+            <article class="skill-card">
+              <h3>{group.title}</h3>
+              <ul class="tag-list">
+                {group.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section details-grid" aria-label="Education and certificates">
+        <div id="education" aria-labelledby="education-title">
+          <div class="section-heading">
+            <p class="eyebrow">Learning</p>
+            <h2 id="education-title">Education</h2>
+          </div>
+          <div class="detail-stack">
+            {education.map((item) => (
+              <article class="detail-card">
+                <p class="detail-date">{item.period}</p>
+                <h3>{item.qualification}</h3>
+                <p>{item.institution}</p>
+                {(item.note || item.result) && <p class="detail-note">{item.note || item.result}</p>}
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div id="certificates" aria-labelledby="certificates-title">
+          <div class="section-heading">
+            <p class="eyebrow">Recognition</p>
+            <h2 id="certificates-title">Certificates</h2>
+          </div>
+          <div class="detail-stack">
+            {certificates.map((certificate) => (
+              <article class="detail-card certificate-card">
+                <h3>{certificate.name}</h3>
+                <p class="detail-date">{certificate.date}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">Let’s connect</p>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Open to junior AI engineering opportunities and conversations about applied machine learning.</p>
+        </div>
+        <div class="contact-links">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>{profile.name}</span>
+    <span>Dhaka, Bangladesh</span>
+  </footer>
+</BaseLayout>
+
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const themeLabel = document.querySelector<HTMLElement>('[data-theme-label]');
+
+  const setTheme = (theme: 'dark' | 'light') => {
+    root.dataset.theme = theme;
+    if (themeToggle && themeLabel) {
+      const nextTheme = theme === 'dark' ? 'light' : 'dark';
+      themeLabel.textContent = `${nextTheme === 'light' ? 'Light' : 'Dark'} theme`;
+      themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
+      themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
+    }
+  };
+
+  setTheme('dark');
+  try {
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
+  } catch {
+    setTheme('dark');
+  }
+
+  themeToggle?.addEventListener('click', () => {
+    const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem('portfolio-theme', nextTheme);
+    } catch {
+      // The theme still changes for this page view if storage is unavailable.
+    }
+  });
+
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-project-grid] [data-project-card]')];
+  const emptyMessage = document.querySelector<HTMLElement>('[data-filter-empty]');
+
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => {
+      const selected = filter.dataset.filter ?? 'all';
+      let visibleCount = 0;
+      filters.forEach((button) => {
+        const isActive = button === filter;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+      cards.forEach((card) => {
+        const visible = selected === 'all' || card.dataset.category === selected;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      if (emptyMessage) emptyMessage.hidden = visibleCount > 0;
+    });
+  });
+</script>

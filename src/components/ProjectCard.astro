@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+const { title, description, category, tools, live } = project.data;
+---
+
+<article class:list={['project-card', featured && 'project-card--featured']} data-project-card data-category={category}>
+  <div class="project-card-topline">
+    <span class="project-category">{category}</span>
+    {featured && <span class="featured-mark" aria-label="Featured project">Featured</span>}
+  </div>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  {tools.length > 0 && (
+    <ul class="tag-list project-tools" aria-label="Tools">
+      {tools.map((tool) => <li>{tool}</li>)}
+    </ul>
+  )}
+  {live && <a class="card-link" href={live} target="_blank" rel="noreferrer">Visit live site <span aria-hidden="true">↗</span></a>}
+</article>

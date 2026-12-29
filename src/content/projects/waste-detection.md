@@ -1,6 +1,6 @@
 ---
 title: Waste Detection in Outdoor Scenes
-description: Thesis project on object detection in outdoor scenes.
+description: Object detection in outdoor scenes; thesis defended, manuscript in preparation.
 featured: false
 order: 3
 category: AI & ML

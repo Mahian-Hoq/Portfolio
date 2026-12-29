@@ -1,6 +1,6 @@
 ---
 title: DIU Smart Transport
-description: Transport system with role-based dashboards, automated fares, and tickets.
+description: Role dashboards, automated fares, and tickets.
 featured: false
 order: 5
 category: Software

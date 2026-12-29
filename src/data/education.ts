@@ -1,8 +1,8 @@
-export const education = [
+﻿export const education = [
   {
     qualification: 'B.Sc. CSE (Data Science)',
     institution: 'Daffodil International University',
-    period: '2022–2026',
+    period: '2022-2026',
     note: 'Final defence completed; result awaited.',
   },
   {

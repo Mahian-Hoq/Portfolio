@@ -1,0 +1,13 @@
+---
+const steps = ['Extract', 'Chunk', 'Hybrid search', 'Agent check', 'Answer'];
+---
+
+<ol class="pipeline" aria-label="RAG pipeline: Extract, Chunk, Hybrid search, Agent check, Answer">
+  {steps.map((step, index) => (
+    <li class="pipeline-step" style={`--step-index: ${index}`}>
+      <span class="pipeline-node" aria-hidden="true">0{index + 1}</span>
+      <span>{step}</span>
+    </li>
+  ))}
+  <span class="pipeline-traveler" aria-hidden="true"></span>
+</ol>

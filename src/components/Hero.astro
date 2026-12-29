@@ -1,0 +1,48 @@
+---
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+interface Props {
+  profile: {
+    name: string;
+    headline: string;
+    location: string;
+    focus: string;
+    degree: string;
+    cgpa: string;
+  };
+}
+
+const { profile } = Astro.props;
+const portraitPath = fileURLToPath(new URL('../../public/images/portrait.webp', import.meta.url));
+const cvPath = fileURLToPath(new URL('../../public/cv.pdf', import.meta.url));
+const hasPortrait = existsSync(portraitPath);
+const hasCv = existsSync(cvPath);
+---
+
+<section class:list={['hero', !hasPortrait && 'hero--no-portrait']} aria-labelledby="hero-title">
+  <div class="hero-intro">
+    <p class="eyebrow">Portfolio · 2026</p>
+    <h1 id="hero-title">{profile.name}</h1>
+    <p class="hero-headline">{profile.headline}</p>
+    <p class="hero-copy">Building practical machine learning tools and thoughtful retrieval experiences.</p>
+    <a class="button" href="#projects">View projects</a>
+  </div>
+
+  {hasPortrait && (
+    <div class="hero-portrait">
+      <img src="/images/portrait.webp" alt={`${profile.name} portrait`} width="960" height="1200" fetchpriority="high" />
+    </div>
+  )}
+
+  <aside class="hero-facts" aria-label="Quick facts">
+    <p class="eyebrow">Quick facts</p>
+    <dl>
+      <div><dt>Based in</dt><dd>{profile.location}</dd></div>
+      <div><dt>Focus</dt><dd>{profile.focus}</dd></div>
+      <div><dt>Degree</dt><dd>{profile.degree}</dd></div>
+      <div><dt>CGPA</dt><dd>{profile.cgpa}</dd></div>
+    </dl>
+    {hasCv && <a class="button" href="/cv.pdf" download>Download CV <span aria-hidden="true">↗</span></a>}
+  </aside>
+</section>

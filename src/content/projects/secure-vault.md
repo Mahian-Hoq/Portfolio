@@ -1,6 +1,6 @@
 ---
 title: Secure Vault
-description: File encryption application with user accounts.
+description: Fernet file encryption with user accounts.
 featured: false
 order: 6
 category: Software

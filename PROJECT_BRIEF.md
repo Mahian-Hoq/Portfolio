@@ -17,18 +17,25 @@ Astro, plain CSS, minimal JavaScript. Content in Markdown collections (one file 
 Dark mode first, with a light mode switch. Clean, spacious, thin lines, faint dot grid.
 Inspired by the principles of fi.amanillah.com; do not copy its layout details, text or art.
 
-| Use | Dark | Light |
-|---|---|---|
-| Background | #211B1A | #E8D8CE |
-| Cards | #382A28 | #E8D8CE |
-| Borders | #60433D | #C1A094 |
-| Text | #E8D8CE | #211B1A |
-| Name, links, button fill | #C1A094 | #60433D |
-| Button text | #211B1A | #E8D8CE |
-| Decoration only | #916B60 | #916B60 |
+### Dark mode
+- Page and hero: #211B1A. Add a visible soft glow at the hero's top left, fading from #916B60 through #60433D.
+- Quick facts card: #60433D with #E8D8CE text.
+- Full-width RAG band and other cards: #382A28 with #E8D8CE text.
+- Featured project: #60433D with #E8D8CE text.
+- Main button: #C1A094 with #211B1A text.
+- Contact section: #E8D8CE with #211B1A text.
+
+### Light mode
+- Page: #E8D8CE.
+- Quick facts card and full-width RAG band: #C1A094 with #211B1A text.
+- Featured project and contact section: #60433D with #E8D8CE text.
+- Main button: #211B1A with #E8D8CE text.
+- Other cards use the page color with #C1A094 borders.
+
+Use #916B60 for the hero glow, pipeline line, borders and decorative shapes, not small text. Links and keyboard focus indicators must retain strong contrast on every block.
 
 - Hero, desktop: name and intro left, portrait middle, quick facts and CV right. Phone: name, portrait, facts.
-- Soft light from the top corner behind the portrait.
+- Soft light from the top-left behind the hero content; the photo remains optional.
 - Signature element: subtle animated RAG pipeline (Extract, Chunk, Hybrid search, Agent check, Answer). Respect reduced motion.
 - Portrait: background removed, warm tint. Layout must work without it.
 

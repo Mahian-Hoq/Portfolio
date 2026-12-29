@@ -1,6 +1,6 @@
 ---
 title: Titanic and Heart Disease EDA
-description: Exploratory data analysis using Python data and visualization tools.
+description: Exploratory data analysis with Pandas, Matplotlib, and Seaborn.
 featured: false
 order: 8
 category: AI & ML
