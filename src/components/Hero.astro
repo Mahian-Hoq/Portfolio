@@ -1,6 +1,6 @@
 ---
 import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
 interface Props {
   profile: {
@@ -14,35 +14,100 @@ interface Props {
 }
 
 const { profile } = Astro.props;
-const portraitPath = fileURLToPath(new URL('../../public/images/portrait.webp', import.meta.url));
-const cvPath = fileURLToPath(new URL('../../public/cv.pdf', import.meta.url));
+const portraitPath = join(process.cwd(), 'public', 'images', 'portrait.webp');
+const cvPath = join(process.cwd(), 'public', 'cv.pdf');
 const hasPortrait = existsSync(portraitPath);
 const hasCv = existsSync(cvPath);
+const nameParts = profile.name.trim().split(/\s+/);
+const familyName = nameParts.pop() ?? '';
+const givenNames = nameParts.join(' ');
 ---
 
-<section class:list={['hero', !hasPortrait && 'hero--no-portrait']} aria-labelledby="hero-title">
-  <div class="hero-intro">
-    <p class="eyebrow">Portfolio · 2026</p>
-    <h1 id="hero-title">{profile.name}</h1>
-    <p class="hero-headline">{profile.headline}</p>
-    <p class="hero-copy">Building practical machine learning tools and thoughtful retrieval experiences.</p>
-    <a class="button" href="#projects">View projects</a>
-  </div>
-
-  {hasPortrait && (
-    <div class="hero-portrait">
-      <img src="/images/portrait.webp" alt={`${profile.name} portrait`} width="960" height="1200" fetchpriority="high" />
+<section class="hero-shell" aria-labelledby="hero-title">
+  <div class:list={['hero', !hasPortrait && 'hero--no-portrait']}>
+    <div class="hero-intro">
+      <p class="eyebrow">Portfolio · 2026</p>
+      <h1 id="hero-title"><span>Hi, I'm</span>{givenNames && <span>{givenNames}</span>}<span>{familyName}</span></h1>
+      <p class="hero-role">
+        <span class="sr-only">Junior AI/ML Engineer</span>
+        <span class="hero-role-visual" aria-hidden="true"><span class="hero-role-prefix">I'm a</span><span class="hero-role-title" data-role-scramble>Junior AI/ML Engineer</span></span>
+      </p>
+      <p class="hero-copy">Building practical machine learning tools and thoughtful retrieval experiences.</p>
     </div>
-  )}
 
-  <aside class="hero-facts" aria-label="Quick facts">
-    <p class="eyebrow">Quick facts</p>
-    <dl>
-      <div><dt>Based in</dt><dd>{profile.location}</dd></div>
-      <div><dt>Focus</dt><dd>{profile.focus}</dd></div>
-      <div><dt>Degree</dt><dd>{profile.degree}</dd></div>
-      <div><dt>CGPA</dt><dd>{profile.cgpa}</dd></div>
-    </dl>
-    {hasCv && <a class="button" href="/cv.pdf" download>Download CV <span aria-hidden="true">↗</span></a>}
-  </aside>
+    {hasPortrait && (
+      <div class="hero-portrait">
+        <img src="/images/portrait.webp" alt={`Portrait of ${profile.name}`} width="1200" height="1200" loading="eager" fetchpriority="high" />
+      </div>
+    )}
+
+    <aside class="hero-facts" aria-label="Quick facts">
+      <p class="eyebrow">Quick facts</p>
+      <dl>
+        <div><dt>Location</dt><dd>{profile.location}</dd></div>
+        <div><dt>Focus</dt><dd>{profile.focus}</dd></div>
+        <div><dt>Degree</dt><dd>{profile.degree}</dd></div>
+        <div><dt>CGPA</dt><dd>{profile.cgpa}</dd></div>
+      </dl>
+      {hasCv && (
+        <a class="cv-download" href="/cv.pdf" download>
+          <span>Download CV</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      )}
+    </aside>
+  </div>
 </section>
+
+<script>
+  const roleWord = document.querySelector<HTMLElement>('[data-role-scramble]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (roleWord && !reducedMotion.matches) {
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const titles = ['Junior AI/ML Engineer', 'LLM & RAG Developer', 'Software Engineer'];
+    let currentIndex = 0;
+    let holdTimer: number | undefined;
+    let scrambleTimer: number | undefined;
+
+    const pause = () => {
+      window.clearTimeout(holdTimer);
+      window.clearInterval(scrambleTimer);
+      roleWord.textContent = titles[currentIndex];
+    };
+
+    const scheduleChange = () => {
+      holdTimer = window.setTimeout(() => {
+        const nextIndex = (currentIndex + 1) % titles.length;
+        const nextTitle = titles[nextIndex];
+        let frame = 0;
+        scrambleTimer = window.setInterval(() => {
+          frame += 1;
+          roleWord.textContent = frame >= 10
+            ? nextTitle
+            : [...nextTitle].map((character) => /[a-z]/i.test(character) && Math.random() >= frame / 10 ? alphabet[Math.floor(Math.random() * alphabet.length)] : character).join('');
+
+          if (frame >= 10) {
+            window.clearInterval(scrambleTimer);
+            currentIndex = nextIndex;
+            scheduleChange();
+          }
+        }, 150);
+      }, 4000);
+    };
+
+    const handleVisibility = () => {
+      pause();
+      if (!document.hidden && !reducedMotion.matches) scheduleChange();
+    };
+
+    scheduleChange();
+    document.addEventListener('visibilitychange', handleVisibility);
+    reducedMotion.addEventListener('change', () => {
+      pause();
+      if (!reducedMotion.matches && !document.hidden) scheduleChange();
+    });
+  }
+</script>

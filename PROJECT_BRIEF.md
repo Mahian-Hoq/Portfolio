@@ -14,39 +14,50 @@ A professional portfolio for junior AI engineer applications. Projects and their
 Astro, plain CSS, minimal JavaScript. Content in Markdown collections (one file per project). GitHub to Netlify deploys.
 
 ## Design
-Dark mode first, with a light mode switch. Clean, spacious, thin lines, faint dot grid.
+Dark mode first, with a light mode switch. Clean, spacious, thin lines, and one fixed dot grid behind the whole scrolling page, including the hero. Several randomly staggered dots gently twinkle; pause them when the tab is hidden.
 Inspired by the principles of fi.amanillah.com; do not copy its layout details, text or art.
 
 ### Dark mode
-- Page and hero: #211B1A. Add a visible soft glow at the hero's top left, fading from #916B60 through #60433D.
-- Quick facts card: #60433D with #E8D8CE text.
-- Full-width RAG band and other cards: #382A28 with #E8D8CE text.
-- Featured project: #60433D with #E8D8CE text.
+- Page: #211B1A, with the shared fixed dot grid. Use one soft spotlight from above the portrait, fading without visible edges.
+- Quick facts: transparent list with #E8D8CE text and thin dividers; no enclosing card.
+- Other and featured project cards: #382A28 with #E8D8CE text; the featured RAG card may use the same color as other cards.
 - Main button: #C1A094 with #211B1A text.
-- Contact section: #E8D8CE with #211B1A text.
+- Contact section: transparent over the shared page background.
 
 ### Light mode
 - Page: #E8D8CE.
-- Quick facts card and full-width RAG band: #C1A094 with #211B1A text.
-- Featured project and contact section: #60433D with #E8D8CE text.
+- Quick facts: transparent list with #211B1A text and thin dividers.
+- Other and featured project cards use the page color with #C1A094 borders. Contact section stays transparent.
 - Main button: #211B1A with #E8D8CE text.
-- Other cards use the page color with #C1A094 borders.
 
-Use #916B60 for the hero glow, pipeline line, borders and decorative shapes, not small text. Links and keyboard focus indicators must retain strong contrast on every block.
+Use #916B60 for the portrait spotlight, borders and decorative shapes, not small text. Links and keyboard focus indicators must retain strong contrast on every block.
 
-- Hero, desktop: name and intro left, portrait middle, quick facts and CV right. Phone: name, portrait, facts.
-- Soft light from the top-left behind the hero content; the photo remains optional.
-- Signature element: subtle animated RAG pipeline (Extract, Chunk, Hybrid search, Agent check, Answer). Respect reduced motion.
+- Hero, desktop: greeting and intro left, portrait middle, quick facts right. Phone: greeting, portrait, facts. Place Download CV beneath quick facts as a wide frosted glass icon card with a blur fallback; hide it when `public/cv.pdf` is missing. Hover and keyboard focus brighten its fill and border and move the download icon down slightly; reduced motion disables that movement.
+- Heading: “Hi, I'm Mahian Hoq Mozumder.” Below it, show “I'm a” followed by “Junior AI/ML Engineer,” “LLM & RAG Developer” and “Software Engineer” in turn. Hold each about four seconds with a 1.5 second scramble between titles; reserve width to prevent layout shift, keep “I'm a” and the title on one line on desktop and tablet, use pure white with a soft white glow for the changing title in dark mode and #60433D with a subtle glow in light mode, and expose one stable title to screen readers.
+- Place a six-cell technology strip directly below the hero, with four cells on phones. Choose unique technologies from Python, LangChain, FastAPI, React, Node.js, MySQL, Supabase, Git, Java, JavaScript, Pandas and Scikit-learn, and show inline SVG logos with their names. Use the OpenJDK logo for Java. Smoothly replace one random cell about every three seconds, including its logo. Pause changes on hover and while the tab is hidden. The portrait rests on the strip's top line on desktop.
+- Draw the fixed dot grid on one canvas behind the page content. Random grid dots fade down and back at their original positions and size; do not add separate sparkle dots or brighten dots above the base grid. Reduced motion keeps the grid still.
+- Project cards are wholly clickable, with separate GitHub and live links. Give each a colored top edge, slight hover lift and matching keyboard-focus feedback; let tool tags react to the card. Keep featured RAG close in color to other cards.
+- Give Skills, Education and Certificates a matching subtle hover lift and lit border. Add thin dividers and subtle framed side lines with cross marks; hide the side frames on phones.
+- Reduced motion turns off title scrambling, grid-dot fading, technology cycling and hover lift.
 - Portrait: background removed, warm tint. Layout must work without it.
 
 ## Pages
 - Home: hero, featured RAG project, other projects with filters (AI & ML, Software), skills, education, certificates, contact.
 - One page per project: video, problem, approach, my role, result, tools, GitHub and live links.
+- Blog index and one page per published post. Draft posts must not appear in the index or have generated public pages.
+
+## Stage 4: Pages CMS and blog
+- Configure Pages CMS with a root `.pages.yml` for project, profile and blog post editing.
+- Forms support image uploads and optional project video, GitHub and live links. Missing optional links are valid.
+- Store editable content as JSON or Markdown where needed; keep Astro content collections compatible with the current Astro configuration.
+- Blog posts use Markdown and have an explicit draft status. Drafts are excluded from the public list and static routes.
+- Use Pages CMS's existing GitHub authentication and repository workflow. Do not add custom login, tokens, or base64 image storage.
+- Preserve every existing content field in the CMS forms so edits do not drop data. Do not expose TODO text in rendered pages.
 
 ## Content
 Headline: Junior AI Engineer, LLM & RAG applications and machine learning.
-Quick facts: Dhaka; Focus: RAG and LLM apps; CSE (Data Science); CGPA 3.72/4.00.
-Education: B.Sc. CSE (Data Science), Daffodil International University, 2022–2026, final defence completed, result awaited. HSC Science, Notre Dame College, Mymensingh, 2021, GPA 5.00.
+Quick facts: Dhaka; Focus: RAG and LLM apps; SWE (Data Science); CGPA 3.72/4.00.
+Education: B.Sc. SWE (Data Science), Daffodil International University, 2022–2026, final defence completed, result awaited. HSC Science, Notre Dame College, Mymensingh, 2021, GPA 5.00.
 Contact: mahianhoque25@gmail.com, github.com/Mahian-Hoq, linkedin.com/in/mahian-hoq-111975265
 CV: public/cv.pdf, a public version without the phone number.
 Certificates: AWS Academy ML Foundations (Aug 2025); HackerRank Problem Solving Basic (Feb 2025), Python Basic (Aug 2023).
@@ -66,10 +77,11 @@ Projects:
 1. Setup, content files, structure.
 2. Design and responsive layout.
 3. Project pages and YouTube embeds.
-4. Test and launch: phone, keyboard, contrast, links, page speed. Keep the old site until this passes.
-5. Chatbot, after launch.
+4. Pages CMS editing and blog.
+5. Test and launch: phone, keyboard, contrast, links, page speed. Keep the old site until this passes.
+6. Chatbot, after launch.
 
-## Stage 5: "Ask about my work"
+## Stage 6: "Ask about my work"
 - Corner button, starter questions, links to relevant projects.
 - Netlify Function calls Groq; key stored in Netlify environment variables.
 - BM25 retrieval over the public Markdown content; embeddings later.

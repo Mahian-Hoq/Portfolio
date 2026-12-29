@@ -7,21 +7,26 @@ interface Props {
 }
 
 const { project, featured = false } = Astro.props;
-const { title, description, category, tools, live } = project.data;
+const { title, description, category, tools, github, live } = project.data;
 ---
 
 <article class:list={['project-card', featured && 'project-card--featured']} data-project-card data-category={category}>
+  <a class="project-card-hit-area" href={`/projects/${project.id}/`} aria-label={`View ${title} project`}></a>
   <div class="project-card-topline">
     <span class="project-category">{category}</span>
     {featured && <span class="featured-mark" aria-label="Featured project">Featured</span>}
   </div>
   <h3>{title}</h3>
   <p>{description}</p>
-  <a class="card-link" href={`/projects/${project.id}/`}>View project <span aria-hidden="true">↗</span></a>
   {tools.length > 0 && (
     <ul class="tag-list project-tools" aria-label="Tools">
       {tools.map((tool) => <li>{tool}</li>)}
     </ul>
   )}
-  {live && <a class="card-link" href={live} target="_blank" rel="noreferrer">Visit live site <span aria-hidden="true">↗</span></a>}
+  {(github || live) && (
+    <div class="project-card-links">
+      {github && <a href={github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
+      {live && <a href={live} target="_blank" rel="noreferrer">Live site <span aria-hidden="true">↗</span></a>}
+    </div>
+  )}
 </article>

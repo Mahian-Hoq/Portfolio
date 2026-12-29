@@ -3,7 +3,7 @@ export const profile = {
   headline: 'Junior AI Engineer, LLM & RAG applications and machine learning.',
   location: 'Dhaka',
   focus: 'RAG and LLM apps',
-  degree: 'CSE (Data Science)',
+  degree: 'SWE (Data Science)',
   cgpa: '3.72/4.00',
   email: 'mahianhoque25@gmail.com',
   github: 'https://github.com/Mahian-Hoq',

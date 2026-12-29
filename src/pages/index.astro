@@ -2,8 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import TechStrip from '../components/TechStrip.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import RagPipeline from '../components/RagPipeline.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { profile } from '../data/profile';
 import { skills } from '../data/skills';
@@ -26,20 +26,8 @@ const skillGroups = [
   <SiteHeader />
 
   <main id="top">
-    <div class="wrap">
-      <Hero profile={profile} />
-
-    </div>
-
-    <section class="pipeline-section" aria-labelledby="pipeline-title">
-      <div class="wrap">
-        <div class="section-heading compact-heading">
-          <p class="eyebrow">A closer look</p>
-          <h2 id="pipeline-title">How the RAG system works</h2>
-        </div>
-        <RagPipeline />
-      </div>
-    </section>
+    <Hero profile={profile} />
+    <TechStrip />
 
     <div class="wrap">
       <section class="section projects-section" id="projects" aria-labelledby="projects-title">
@@ -162,4 +150,5 @@ const skillGroups = [
       if (emptyMessage) emptyMessage.hidden = visibleCount > 0;
     });
   });
+
 </script>

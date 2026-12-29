@@ -1,0 +1,100 @@
+---
+import {
+  siPython,
+  siLangchain,
+  siFastapi,
+  siReact,
+  siNodedotjs,
+  siMysql,
+  siSupabase,
+  siGit,
+  siOpenjdk,
+  siJavascript,
+  siPandas,
+  siScikitlearn,
+} from 'simple-icons';
+
+const technologies = [
+  { name: 'Python', slug: 'python', icon: siPython },
+  { name: 'LangChain', slug: 'langchain', icon: siLangchain },
+  { name: 'FastAPI', slug: 'fastapi', icon: siFastapi },
+  { name: 'React', slug: 'react', icon: siReact },
+  { name: 'Node.js', slug: 'nodejs', icon: siNodedotjs },
+  { name: 'MySQL', slug: 'mysql', icon: siMysql },
+  { name: 'Supabase', slug: 'supabase', icon: siSupabase },
+  { name: 'Git', slug: 'git', icon: siGit },
+  // Simple Icons has no Java mark in this release, so use its OpenJDK logo.
+  { name: 'Java', slug: 'openjdk', icon: siOpenjdk },
+  { name: 'JavaScript', slug: 'javascript', icon: siJavascript },
+  { name: 'Pandas', slug: 'pandas', icon: siPandas },
+  { name: 'Scikit-learn', slug: 'scikitlearn', icon: siScikitlearn },
+];
+const initialTechnologies = technologies.slice(0, 6);
+---
+
+<section class="tech-strip" aria-label="Technology highlights">
+  <div class="tech-strip-inner">
+    <svg class="tech-icon-definitions" aria-hidden="true" focusable="false">
+      <defs>
+        {technologies.map(({ slug, icon }) => <path id={`tech-icon-${slug}`} d={icon.path} />)}
+      </defs>
+    </svg>
+    <ul class="tech-strip-list" aria-hidden="true">
+      {initialTechnologies.map(({ name, slug }) => (
+        <li class="tech-cell" data-tech-cell data-tech-name={name}>
+          <svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href={`#tech-icon-${slug}`} /></svg>
+          <span class="tech-label">{name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const techStrip = document.querySelector<HTMLElement>('.tech-strip');
+  const techCells = [...document.querySelectorAll<HTMLElement>('[data-tech-cell]')];
+  const technologyPool = ['Python', 'LangChain', 'FastAPI', 'React', 'Node.js', 'MySQL', 'Supabase', 'Git', 'Java', 'JavaScript', 'Pandas', 'Scikit-learn'];
+  const logoSlugs: Record<string, string> = {
+    Python: 'python', LangChain: 'langchain', FastAPI: 'fastapi', React: 'react', 'Node.js': 'nodejs', MySQL: 'mysql',
+    Supabase: 'supabase', Git: 'git', Java: 'openjdk', JavaScript: 'javascript', Pandas: 'pandas', 'Scikit-learn': 'scikitlearn',
+  };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let changeTimer: number | undefined;
+  let fadeTimer: number | undefined;
+  let hovered = false;
+
+  const scheduleChange = () => {
+    window.clearTimeout(changeTimer);
+    if (!techStrip || hovered || document.hidden || reducedMotion.matches) return;
+    changeTimer = window.setTimeout(() => {
+      const visibleCells = techCells.filter((cell) => getComputedStyle(cell).display !== 'none');
+      if (visibleCells.length === 0) return;
+      const target = visibleCells[Math.floor(Math.random() * visibleCells.length)];
+      const showing = new Set(visibleCells.map((cell) => cell.dataset.techName));
+      const candidates = technologyPool.filter((technology) => !showing.has(technology));
+      if (candidates.length === 0) { scheduleChange(); return; }
+      const nextTechnology = candidates[Math.floor(Math.random() * candidates.length)];
+
+      target.classList.add('is-changing');
+      fadeTimer = window.setTimeout(() => {
+        target.dataset.techName = nextTechnology;
+        target.querySelector<HTMLElement>('.tech-label')!.textContent = nextTechnology;
+        target.querySelector<SVGUseElement>('use')!.setAttribute('href', `#tech-icon-${logoSlugs[nextTechnology]}`);
+        requestAnimationFrame(() => target.classList.remove('is-changing'));
+        scheduleChange();
+      }, 180);
+    }, 3000);
+  };
+
+  const pause = () => {
+    window.clearTimeout(changeTimer);
+    window.clearTimeout(fadeTimer);
+    techCells.forEach((cell) => cell.classList.remove('is-changing'));
+  };
+
+  techStrip?.addEventListener('pointerenter', () => { hovered = true; pause(); });
+  techStrip?.addEventListener('pointerleave', () => { hovered = false; scheduleChange(); });
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : scheduleChange());
+  reducedMotion.addEventListener('change', () => reducedMotion.matches ? pause() : scheduleChange());
+  scheduleChange();
+</script>
