@@ -36,6 +36,8 @@ const blog = defineCollection({
     status: z.enum(['draft', 'published']).default('draft'),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    tags: z.preprocess((value) => value == null ? [] : value, z.array(z.string())),
+    relatedProject: z.string().optional(),
   }),
 });
 

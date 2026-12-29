@@ -220,23 +220,33 @@ h1 { max-width: 9ch; margin-bottom: 22px; font-size: clamp(3rem, 5.2vw, 5.3rem);
 .blog-heading h1, .blog-post-heading h1 { max-width: 18ch; margin-bottom: 14px; font-size: clamp(2.7rem, 6vw, 5rem); }
 .blog-heading > p:last-child, .blog-post-heading > p:last-child { max-width: 64ch; margin-bottom: 0; font-size: clamp(1.08rem, 1.7vw, 1.28rem); }
 .blog-list { display: grid; max-width: 900px; gap: 16px; }
-.blog-card { min-width: 0; padding: clamp(20px, 3vw, 30px); border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
-.blog-card h2 { margin-bottom: 10px; font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.2; }
-.blog-card h2 a { color: var(--text); text-decoration: none; }
-.blog-card h2 a:hover { color: var(--accent); }
-.blog-card > p:not(.detail-date) { max-width: 65ch; margin-bottom: 16px; }
+.blog-card { position: relative; isolation: isolate; min-width: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
+.blog-card::before { position: absolute; z-index: 1; top: -1px; right: 12px; left: 12px; height: 2px; border-radius: 999px; background: linear-gradient(90deg, transparent, var(--decoration), var(--accent), transparent); content: ''; pointer-events: none; }
+.blog-card:hover, .blog-card:focus-within { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.blog-card:focus-within { outline: 3px solid var(--focus); outline-offset: 4px; }
+.blog-card-link { display: block; height: 100%; border-radius: inherit; color: var(--text); text-decoration: none; }
+.blog-card-link:focus-visible { outline: none; }
+.blog-card-copy { padding: clamp(20px, 3vw, 30px); }
+.blog-card h2 { margin-bottom: 10px; color: var(--text); font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.2; }
+.blog-card-link:hover h2 { color: var(--accent); }
+.blog-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 10px; color: var(--accent); font: 500 0.72rem 'DM Mono', Consolas, monospace; }
+.blog-card-description { max-width: 65ch; margin-bottom: 16px; }
+.blog-tags { margin: 0 0 18px; }
 .blog-card .text-link { display: inline-block; }
-.blog-cover { display: block; width: 100%; max-height: 340px; margin-bottom: 20px; border-radius: 7px; object-fit: cover; }
-.blog-empty { color: var(--text); }
+.blog-cover { display: block; width: 100%; max-height: 340px; border-radius: 9px 9px 0 0; object-fit: cover; }
+.blog-empty { max-width: 680px; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.blog-empty h2 { margin-bottom: 7px; font-size: 1.3rem; }
+.blog-empty p { margin-bottom: 0; }
 .blog-post { max-width: 780px; margin-inline: auto; }
 .blog-post-heading { margin-bottom: 28px; }
 .blog-post-cover { display: block; width: 100%; max-height: 520px; margin-bottom: 34px; border: 1px solid var(--border); border-radius: 10px; object-fit: cover; }
-.blog-content { font-size: 1.04rem; line-height: 1.8; }
+.blog-content { max-width: 68ch; margin-inline: auto; font-size: 1.04rem; line-height: 1.8; }
 .blog-content > :first-child { margin-top: 0; }
 .blog-content h2, .blog-content h3 { margin-top: 1.8em; letter-spacing: -0.035em; line-height: 1.3; }
 .blog-content img { max-width: 100%; height: auto; border-radius: 8px; }
 .blog-content blockquote { margin-inline: 0; padding: 4px 0 4px 20px; border-left: 2px solid var(--decoration); color: var(--accent); }
 .blog-content pre { max-width: 100%; padding: 16px; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 0.88rem; }
+.blog-related { max-width: 68ch; margin: 36px auto 0; padding-top: 18px; border-top: 1px solid var(--border); }
 
 @media (max-width: 1040px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(220px, 0.72fr); gap: 32px; }
@@ -287,7 +297,7 @@ h1 { max-width: 9ch; margin-bottom: 22px; font-size: clamp(3rem, 5.2vw, 5.3rem);
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
-  .project-card:hover, .project-card:focus-within,
+  .project-card:hover, .project-card:focus-within, .blog-card:hover, .blog-card:focus-within,
   .skill-card:hover, .detail-card:hover { transform: none; }
   .cv-download svg { transform: none !important; }
   .project-tools li, .skill-card .tag-list li { transform: none !important; }

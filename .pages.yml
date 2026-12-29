@@ -180,4 +180,20 @@ content:
         type: image
         options: { media: blog_images, extensions: [jpg, jpeg, png, webp] }
       - { name: coverAlt, type: string, label: Cover image alt text }
+      - name: tags
+        type: string
+        list: true
+        label: Optional tags
+      - name: relatedProject
+        type: string
+        label: Related project ID
+        description: Optional project filename without .md, for example agentic-rag.
       - { name: body, type: rich-text, required: true }
+
+  - name: blogSettings
+    label: Blog page
+    type: file
+    path: src/data/blogSettings.json
+    fields:
+      - { name: title, type: string, required: true, label: Page heading }
+      - { name: intro, type: text, required: true, label: Intro text }

@@ -44,7 +44,7 @@ Use #916B60 for the portrait spotlight, borders and decorative shapes, not small
 ## Pages
 - Home: hero, featured RAG project, other projects with filters (AI & ML, Software), skills, education, certificates, contact.
 - One page per project: video, problem, approach, my role, result, tools, GitHub and live links.
-- Blog index and one page per published post. Draft posts must not appear in the index or have generated public pages.
+- Blog header link is always visible. The blog index uses editable CMS heading and intro text and shows a friendly â€œNo posts yetâ€ state when there are no published posts. Render only published posts in the index and generate routes only for published posts.
 
 ## Stage 4: Pages CMS and blog
 - Configure Pages CMS with a root `.pages.yml` for projects, profile, skills, education, certificates and blog post editing.
@@ -53,7 +53,8 @@ Use #916B60 for the portrait spotlight, borders and decorative shapes, not small
 - Store profile, skills, education and certificate data in editable JSON files. The profile includes the name, greeting, intro, role titles and timing, quick fact labels and values, social links, footer location, technology strip pool and cycle timing. Skills are ordered group objects with ordered editable skill lists; groups and individual skills can be added, edited, deleted and reordered.
 - Restrict technology choices to the supported inline-logo set: Python, LangChain, FastAPI, React, Node.js, MySQL, Supabase, Git, Java (OpenJDK logo), JavaScript, Pandas and Scikit-learn. Keep at least seven selected so the six-cell desktop/four-cell phone strip can rotate to a technology that is not showing.
 - Project and blog cover uploads, portrait uploads and public CV uploads are CMS image/file fields. Save selected public paths in Markdown or profile JSON and have the site read those paths; do not rely on fixed upload filenames. Hide the portrait or CV when its selected file is missing.
-- Blog posts use Markdown and have an explicit `draft` or `published` status. New posts default to draft. Drafts are excluded from the public list and static routes; show the Blog header link only when a post is published.
+- Blog posts use Markdown and have an explicit `draft` or `published` status. New posts default to draft. Drafts are excluded from the public list and static routes. Blog cards are whole-card links and show an optional cover image, title, description, date, derived reading time and optional tags without gaps when optional fields are absent. Post pages show the cover when present, date, reading time, readable text width, a â€œBack to Project Storiesâ€ link and an optional CMS-selected related project link that is omitted if its project is missing.
+- Blog page heading and intro are editable in Pages CMS. Blog posts can have optional tags and a related project ID.
 - If projects, skill groups, education or certificates are deleted, omit empty visual sections or columns and keep the build valid.
 - Use Pages CMS's existing GitHub workflow. Do not add custom login, tokens, or base64 file storage. Keep the site static with no server adapter.
 - Preserve every existing content field in the CMS forms so edits do not drop data. Do not expose TODO text in rendered pages.
