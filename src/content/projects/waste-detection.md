@@ -1,0 +1,24 @@
+---
+title: Waste Detection in Outdoor Scenes
+description: Thesis project on object detection in outdoor scenes.
+featured: false
+order: 3
+category: AI & ML
+tools: []
+---
+
+## Problem
+
+TODO: Confirm what project details may be made public with the supervisor.
+
+## Approach
+
+TODO: Confirm the methods and tools that may be made public.
+
+## My role
+
+TODO: Confirm details that may be made public.
+
+## Result
+
+The thesis was defended; manuscript is in preparation. Confirm with the supervisor what can be public before adding further details.

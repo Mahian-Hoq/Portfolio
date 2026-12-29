@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+const featuredProject = projects.find((project) => project.data.featured);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Portfolio of Mahian Hoq Mozumder, junior AI engineer." />
+    <title>Mahian Hoq Mozumder | Portfolio</title>
+  </head>
+  <body>
+    <main>
+      <h1>Mahian Hoq Mozumder</h1>
+      <p>Junior AI Engineer, LLM &amp; RAG applications and machine learning.</p>
+      {featuredProject && <p>Featured project: {featuredProject.data.title}</p>}
+    </main>
+  </body>
+</html>
