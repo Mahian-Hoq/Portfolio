@@ -1,9 +1,19 @@
+---
+import profile from '../data/profile.json';
+import { getBlogPosts } from '../data/blog';
+import skills from '../data/skills.json';
+
+const publishedPosts = await getBlogPosts(true);
+const hasPublishedPosts = publishedPosts.length > 0;
+const hasSkills = skills.some((group) => Array.isArray(group.items) && group.items.length > 0);
+---
 <header class="site-header wrap">
-  <a class="wordmark" href="/#top" aria-label="Mahian Hoq Mozumder, home">MH<span>.</span></a>
+  <a class="wordmark" href="/#top" aria-label={`${profile.name}, home`}>MH<span>.</span></a>
   <nav class="site-nav" aria-label="Main navigation">
     <a href="/#projects">Projects</a>
-    <a href="/#skills">Skills</a>
+    {hasSkills && <a class="nav-skills" href="/#skills">Skills</a>}
     <a href="/#contact">Contact</a>
+    {hasPublishedPosts && <a href="/blog/">Blog</a>}
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
       <span data-theme-label>Light theme</span>
     </button>

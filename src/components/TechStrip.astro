@@ -14,25 +14,29 @@ import {
   siScikitlearn,
 } from 'simple-icons';
 
-const technologies = [
-  { name: 'Python', slug: 'python', icon: siPython },
-  { name: 'LangChain', slug: 'langchain', icon: siLangchain },
-  { name: 'FastAPI', slug: 'fastapi', icon: siFastapi },
-  { name: 'React', slug: 'react', icon: siReact },
-  { name: 'Node.js', slug: 'nodejs', icon: siNodedotjs },
-  { name: 'MySQL', slug: 'mysql', icon: siMysql },
-  { name: 'Supabase', slug: 'supabase', icon: siSupabase },
-  { name: 'Git', slug: 'git', icon: siGit },
+interface Props { selectedTechnologies: string[]; cycleSeconds: number }
+
+const { selectedTechnologies, cycleSeconds } = Astro.props;
+const availableTechnologies: Record<string, { slug: string; icon: typeof siPython }> = {
+  Python: { slug: 'python', icon: siPython },
+  LangChain: { slug: 'langchain', icon: siLangchain },
+  FastAPI: { slug: 'fastapi', icon: siFastapi },
+  React: { slug: 'react', icon: siReact },
+  'Node.js': { slug: 'nodejs', icon: siNodedotjs },
+  MySQL: { slug: 'mysql', icon: siMysql },
+  Supabase: { slug: 'supabase', icon: siSupabase },
+  Git: { slug: 'git', icon: siGit },
   // Simple Icons has no Java mark in this release, so use its OpenJDK logo.
-  { name: 'Java', slug: 'openjdk', icon: siOpenjdk },
-  { name: 'JavaScript', slug: 'javascript', icon: siJavascript },
-  { name: 'Pandas', slug: 'pandas', icon: siPandas },
-  { name: 'Scikit-learn', slug: 'scikitlearn', icon: siScikitlearn },
-];
+  Java: { slug: 'openjdk', icon: siOpenjdk },
+  JavaScript: { slug: 'javascript', icon: siJavascript },
+  Pandas: { slug: 'pandas', icon: siPandas },
+  'Scikit-learn': { slug: 'scikitlearn', icon: siScikitlearn },
+};
+const technologies = selectedTechnologies.map((name) => ({ name, ...availableTechnologies[name] }));
 const initialTechnologies = technologies.slice(0, 6);
 ---
 
-<section class="tech-strip" aria-label="Technology highlights">
+<section class="tech-strip" aria-label="Technology highlights" data-tech-pool={JSON.stringify(technologies.map(({ name }) => name))} data-tech-cycle-ms={cycleSeconds * 1000}>
   <div class="tech-strip-inner">
     <svg class="tech-icon-definitions" aria-hidden="true" focusable="false">
       <defs>
@@ -53,7 +57,8 @@ const initialTechnologies = technologies.slice(0, 6);
 <script>
   const techStrip = document.querySelector<HTMLElement>('.tech-strip');
   const techCells = [...document.querySelectorAll<HTMLElement>('[data-tech-cell]')];
-  const technologyPool = ['Python', 'LangChain', 'FastAPI', 'React', 'Node.js', 'MySQL', 'Supabase', 'Git', 'Java', 'JavaScript', 'Pandas', 'Scikit-learn'];
+  const technologyPool = JSON.parse(techStrip?.dataset.techPool ?? '[]') as string[];
+  const cycleMs = Number(techStrip?.dataset.techCycleMs) || 3000;
   const logoSlugs: Record<string, string> = {
     Python: 'python', LangChain: 'langchain', FastAPI: 'fastapi', React: 'react', 'Node.js': 'nodejs', MySQL: 'mysql',
     Supabase: 'supabase', Git: 'git', Java: 'openjdk', JavaScript: 'javascript', Pandas: 'pandas', 'Scikit-learn': 'scikitlearn',
@@ -83,7 +88,7 @@ const initialTechnologies = technologies.slice(0, 6);
         requestAnimationFrame(() => target.classList.remove('is-changing'));
         scheduleChange();
       }, 180);
-    }, 3000);
+    }, cycleMs);
   };
 
   const pause = () => {

@@ -1,0 +1,17 @@
+[
+  { "title": "Languages", "items": ["Python", "JavaScript", "Java", "SQL"] },
+  {
+    "title": "Machine learning",
+    "items": [
+      "Regression", "Trees", "Random Forest", "XGBoost", "SVM", "KNN",
+      "Naive Bayes", "Clustering", "PCA", "Feature engineering",
+      "Cross-validation", "Tuning"
+    ]
+  },
+  { "title": "Data tools", "items": ["Pandas", "NumPy", "Matplotlib", "Seaborn"] },
+  {
+    "title": "LLM & RAG",
+    "items": ["RAG", "FAISS", "BM25", "RRF", "Embeddings", "LangChain", "Groq API", "Tool calling"]
+  },
+  { "title": "Development", "items": ["React", "Node.js", "FastAPI", "MySQL", "Supabase", "Git"] }
+]

@@ -1,0 +1,183 @@
+media:
+  - name: images
+    label: Site images
+    icon: Image01
+    input: public/images
+    output: /images
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: public_files
+    label: Public files
+    input: public
+    output: /
+    categories: [document]
+    extensions: [pdf]
+    rename: safe
+  - name: blog_images
+    label: Blog images
+    icon: Image01
+    input: public/uploads/blog
+    output: /uploads/blog
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: '{primary}.md'
+    create:
+      label: Add project
+    operations:
+      create: true
+      rename: false
+      delete: true
+    view:
+      fields: [title, category, featured, order]
+      primary: title
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: description, type: text, label: Summary, required: true }
+      - name: category
+        type: select
+        required: true
+        options: { values: ['AI & ML', Software] }
+      - { name: featured, type: boolean, default: false }
+      - { name: order, type: number, required: true }
+      - name: tools
+        type: string
+        list: true
+      - name: video
+        type: string
+        label: YouTube URL
+        description: Optional YouTube watch, youtu.be, or Shorts URL. Invalid URLs are ignored by the site.
+      - { name: github, type: string, label: GitHub URL }
+      - { name: live, type: string, label: Live URL }
+      - { name: linkedin, type: string, label: LinkedIn URL }
+      - name: cover
+        label: Project image
+        type: image
+        options: { media: images, extensions: [jpg, jpeg, png, webp] }
+      - { name: coverAlt, type: string, label: Project image alt text }
+      - { name: problem, type: text }
+      - { name: approach, type: text }
+      - { name: role, type: text, label: My role }
+      - { name: result, type: text }
+      - name: body
+        type: rich-text
+        label: Project notes
+
+  - name: profile
+    label: Profile and home page
+    type: file
+    path: src/data/profile.json
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: greeting, type: string, required: true }
+      - { name: intro, type: text, required: true, label: Short intro line }
+      - { name: headline, type: text, required: true, label: SEO description }
+      - name: roleTitles
+        type: string
+        list: { min: 1, max: 6 }
+      - { name: roleHoldSeconds, type: number, required: true, label: Seconds each title holds }
+      - { name: roleScrambleMs, type: number, required: true, label: Scramble duration in milliseconds }
+      - name: quickFacts
+        type: object
+        list: { min: 4, max: 4, collapsible: { collapsed: true, summary: '{fields.label}: {fields.value}' } }
+        fields:
+          - { name: label, type: string, required: true }
+          - { name: value, type: string, required: true }
+      - name: techStrip
+        type: select
+        label: Technology strip pool and order
+        options:
+          multiple: true
+          min: 7
+          max: 12
+          values:
+            - Python
+            - LangChain
+            - FastAPI
+            - React
+            - Node.js
+            - MySQL
+            - Supabase
+            - Git
+            - Java
+            - JavaScript
+            - Pandas
+            - Scikit-learn
+      - { name: techCycleSeconds, type: number, required: true, label: Seconds between technology changes }
+      - { name: email, type: string, required: true }
+      - { name: github, type: string, required: true }
+      - { name: linkedin, type: string, required: true }
+      - { name: footerLocation, type: string, required: true }
+      - name: portraitPath
+        label: Portrait
+        type: image
+        options: { media: images, extensions: [jpg, jpeg, png, webp] }
+      - name: cvPath
+        label: Public CV
+        type: file
+        options: { media: public_files, extensions: [pdf] }
+
+  - name: skills
+    label: Skills
+    type: file
+    path: src/data/skills.json
+    list: true
+    fields:
+      - { name: title, type: string, required: true, label: Group name }
+      - { name: items, type: string, list: true, label: Skills in this group }
+
+  - name: education
+    label: Education
+    type: file
+    path: src/data/education.json
+    list: true
+    fields:
+      - { name: qualification, type: string, required: true }
+      - { name: institution, type: string, required: true }
+      - { name: period, type: string, required: true }
+      - { name: note, type: text }
+      - { name: result, type: text }
+
+  - name: certificates
+    label: Certificates
+    type: file
+    path: src/data/certificates.json
+    list: true
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: date, type: string, required: true }
+
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    operations:
+      rename: false
+    view:
+      fields: [title, pubDate, status]
+      default: { sort: pubDate, order: desc }
+    create:
+      label: New draft
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: description, type: text, required: true }
+      - { name: pubDate, type: date, required: true, label: Publication date }
+      - name: status
+        type: select
+        required: true
+        default: draft
+        options: { values: [draft, published] }
+      - name: cover
+        type: image
+        options: { media: blog_images, extensions: [jpg, jpeg, png, webp] }
+      - { name: coverAlt, type: string, label: Cover image alt text }
+      - { name: body, type: rich-text, required: true }

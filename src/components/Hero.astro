@@ -5,19 +5,33 @@ import { join } from 'node:path';
 interface Props {
   profile: {
     name: string;
+    greeting: string;
+    intro: string;
     headline: string;
-    location: string;
-    focus: string;
-    degree: string;
-    cgpa: string;
+    roleTitles: string[];
+    roleHoldSeconds: number;
+    roleScrambleMs: number;
+    quickFacts: { label: string; value: string }[];
+    portraitPath?: string;
+    cvPath?: string;
   };
 }
 
 const { profile } = Astro.props;
-const portraitPath = join(process.cwd(), 'public', 'images', 'portrait.webp');
-const cvPath = join(process.cwd(), 'public', 'cv.pdf');
-const hasPortrait = existsSync(portraitPath);
-const hasCv = existsSync(cvPath);
+const toPublicFilePath = (publicPath?: string) => {
+  if (!publicPath?.startsWith('/') || publicPath.startsWith('//')) return undefined;
+  try {
+    const decodedPath = decodeURIComponent(publicPath);
+    if (decodedPath.includes('\\') || decodedPath.split('/').includes('..')) return undefined;
+    return join(process.cwd(), 'public', decodedPath.slice(1));
+  } catch {
+    return undefined;
+  }
+};
+const portraitFilePath = toPublicFilePath(profile.portraitPath);
+const cvFilePath = toPublicFilePath(profile.cvPath);
+const hasPortrait = Boolean(portraitFilePath && existsSync(portraitFilePath));
+const hasCv = Boolean(cvFilePath && existsSync(cvFilePath));
 const nameParts = profile.name.trim().split(/\s+/);
 const familyName = nameParts.pop() ?? '';
 const givenNames = nameParts.join(' ');
@@ -27,30 +41,27 @@ const givenNames = nameParts.join(' ');
   <div class:list={['hero', !hasPortrait && 'hero--no-portrait']}>
     <div class="hero-intro">
       <p class="eyebrow">Portfolio · 2026</p>
-      <h1 id="hero-title"><span>Hi, I'm</span>{givenNames && <span>{givenNames}</span>}<span>{familyName}</span></h1>
+      <h1 id="hero-title"><span>{profile.greeting}</span>{givenNames && <span>{givenNames}</span>}<span>{familyName}</span></h1>
       <p class="hero-role">
-        <span class="sr-only">Junior AI/ML Engineer</span>
-        <span class="hero-role-visual" aria-hidden="true"><span class="hero-role-prefix">I'm a</span><span class="hero-role-title" data-role-scramble>Junior AI/ML Engineer</span></span>
+        <span class="sr-only">{profile.roleTitles[0]}</span>
+        <span class="hero-role-visual" aria-hidden="true"><span class="hero-role-prefix">I'm a</span><span class="hero-role-title" data-role-scramble data-role-titles={JSON.stringify(profile.roleTitles)} data-role-hold-ms={profile.roleHoldSeconds * 1000} data-role-scramble-ms={profile.roleScrambleMs}>{profile.roleTitles[0]}</span></span>
       </p>
-      <p class="hero-copy">Building practical machine learning tools and thoughtful retrieval experiences.</p>
+      <p class="hero-copy">{profile.intro}</p>
     </div>
 
     {hasPortrait && (
       <div class="hero-portrait">
-        <img src="/images/portrait.webp" alt={`Portrait of ${profile.name}`} width="1200" height="1200" loading="eager" fetchpriority="high" />
+        <img src={profile.portraitPath} alt={`Portrait of ${profile.name}`} width="1200" height="1200" loading="eager" fetchpriority="high" />
       </div>
     )}
 
     <aside class="hero-facts" aria-label="Quick facts">
       <p class="eyebrow">Quick facts</p>
       <dl>
-        <div><dt>Location</dt><dd>{profile.location}</dd></div>
-        <div><dt>Focus</dt><dd>{profile.focus}</dd></div>
-        <div><dt>Degree</dt><dd>{profile.degree}</dd></div>
-        <div><dt>CGPA</dt><dd>{profile.cgpa}</dd></div>
+        {profile.quickFacts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
       </dl>
       {hasCv && (
-        <a class="cv-download" href="/cv.pdf" download>
+        <a class="cv-download" href={profile.cvPath} download>
           <span>Download CV</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
             <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -67,7 +78,10 @@ const givenNames = nameParts.join(' ');
 
   if (roleWord && !reducedMotion.matches) {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    const titles = ['Junior AI/ML Engineer', 'LLM & RAG Developer', 'Software Engineer'];
+    const titles = JSON.parse(roleWord.dataset.roleTitles ?? '[]') as string[];
+    const holdMs = Number(roleWord.dataset.roleHoldMs) || 4000;
+    const scrambleMs = Number(roleWord.dataset.roleScrambleMs) || 1500;
+    const frameDuration = scrambleMs / 10;
     let currentIndex = 0;
     let holdTimer: number | undefined;
     let scrambleTimer: number | undefined;
@@ -94,8 +108,8 @@ const givenNames = nameParts.join(' ');
             currentIndex = nextIndex;
             scheduleChange();
           }
-        }, 150);
-      }, 4000);
+        }, frameDuration);
+      }, holdMs);
     };
 
     const handleVisibility = () => {

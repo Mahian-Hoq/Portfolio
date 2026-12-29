@@ -170,6 +170,7 @@ h1 { max-width: 9ch; margin-bottom: 22px; font-size: clamp(3rem, 5.2vw, 5.3rem);
 .skill-card .tag-list { margin-bottom: 0; }
 
 .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 7vw, 90px); }
+.details-grid--single { grid-template-columns: minmax(0, 1fr); }
 .detail-stack { display: grid; gap: 10px; }
 .detail-card { padding: 17px 19px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); }
 .detail-card h3 { margin-bottom: 5px; font-size: 1rem; line-height: 1.35; }
@@ -197,6 +198,7 @@ h1 { max-width: 9ch; margin-bottom: 22px; font-size: clamp(3rem, 5.2vw, 5.3rem);
 .project-page-heading h1 { max-width: 16ch; margin-bottom: 15px; font-size: clamp(2.7rem, 6vw, 5rem); }
 .project-page-heading > p { max-width: 66ch; margin-bottom: 0; font-size: clamp(1.08rem, 1.7vw, 1.28rem); }
 .project-video { width: min(100%, 900px); margin: 0 auto clamp(34px, 5vw, 58px); }
+.project-cover { display: block; width: min(100%, 900px); max-height: 540px; margin: 0 auto clamp(34px, 5vw, 58px); border: 1px solid var(--border); border-radius: 10px; object-fit: cover; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--decoration); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .project-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 300px); align-items: start; gap: clamp(20px, 4vw, 48px); }
@@ -212,6 +214,29 @@ h1 { max-width: 9ch; margin-bottom: 22px; font-size: clamp(3rem, 5.2vw, 5.3rem);
 .project-details .tag-list { margin-bottom: 0; }
 .project-detail-links { display: grid; justify-items: start; gap: 9px; }
 .project-detail-links a { color: var(--accent); font-weight: 600; text-underline-offset: 0.22em; }
+
+.blog-main { min-height: calc(100svh - 170px); padding-top: 26px; padding-bottom: clamp(64px, 9vw, 110px); }
+.blog-heading { max-width: 760px; margin-bottom: clamp(38px, 6vw, 70px); }
+.blog-heading h1, .blog-post-heading h1 { max-width: 18ch; margin-bottom: 14px; font-size: clamp(2.7rem, 6vw, 5rem); }
+.blog-heading > p:last-child, .blog-post-heading > p:last-child { max-width: 64ch; margin-bottom: 0; font-size: clamp(1.08rem, 1.7vw, 1.28rem); }
+.blog-list { display: grid; max-width: 900px; gap: 16px; }
+.blog-card { min-width: 0; padding: clamp(20px, 3vw, 30px); border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.blog-card h2 { margin-bottom: 10px; font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.2; }
+.blog-card h2 a { color: var(--text); text-decoration: none; }
+.blog-card h2 a:hover { color: var(--accent); }
+.blog-card > p:not(.detail-date) { max-width: 65ch; margin-bottom: 16px; }
+.blog-card .text-link { display: inline-block; }
+.blog-cover { display: block; width: 100%; max-height: 340px; margin-bottom: 20px; border-radius: 7px; object-fit: cover; }
+.blog-empty { color: var(--text); }
+.blog-post { max-width: 780px; margin-inline: auto; }
+.blog-post-heading { margin-bottom: 28px; }
+.blog-post-cover { display: block; width: 100%; max-height: 520px; margin-bottom: 34px; border: 1px solid var(--border); border-radius: 10px; object-fit: cover; }
+.blog-content { font-size: 1.04rem; line-height: 1.8; }
+.blog-content > :first-child { margin-top: 0; }
+.blog-content h2, .blog-content h3 { margin-top: 1.8em; letter-spacing: -0.035em; line-height: 1.3; }
+.blog-content img { max-width: 100%; height: auto; border-radius: 8px; }
+.blog-content blockquote { margin-inline: 0; padding: 4px 0 4px 20px; border-left: 2px solid var(--decoration); color: var(--accent); }
+.blog-content pre { max-width: 100%; padding: 16px; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 0.88rem; }
 
 @media (max-width: 1040px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(220px, 0.72fr); gap: 32px; }
@@ -234,7 +259,7 @@ h1 { max-width: 9ch; margin-bottom: 22px; font-size: clamp(3rem, 5.2vw, 5.3rem);
   .site-header { min-height: 70px; }
   .site-nav { gap: 12px; }
   .site-nav a { font-size: 0.78rem; }
-  .site-nav a:nth-child(2) { display: none; }
+  .site-nav a.nav-skills { display: none; }
   .theme-toggle { min-height: 38px; padding: 7px 10px; font-size: 0.72rem; }
   .hero, .hero--no-portrait { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 52px 70px; }
   .hero-intro, .hero--no-portrait .hero-intro { grid-column: auto; }
@@ -252,8 +277,10 @@ h1 { max-width: 9ch; margin-bottom: 22px; font-size: clamp(3rem, 5.2vw, 5.3rem);
   .contact-links { min-width: 0; }
   .site-footer { flex-direction: column; gap: 4px; }
   .project-main { padding-top: 20px; }
+  .blog-main { padding-top: 20px; }
   .back-link { margin-bottom: 32px; }
   .project-page-heading h1 { font-size: clamp(2.55rem, 12vw, 3.7rem); }
+  .blog-heading h1, .blog-post-heading h1 { font-size: clamp(2.55rem, 12vw, 3.7rem); }
   .project-layout { grid-template-columns: minmax(0, 1fr); }
   .project-layout--details-only { grid-template-columns: minmax(0, 1fr); }
 }

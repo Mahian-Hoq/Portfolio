@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import profile from '../../data/profile.json';
+import { getBlogPosts } from '../../data/blog';
+
+const posts = (await getBlogPosts(true))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const formatDate = (date: Date) => new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+---
+
+<BaseLayout title={`Blog | ${profile.name}`} description={`Writing by ${profile.name} about machine learning, software and retrieval systems.`}>
+  <SiteHeader />
+  <main class="wrap blog-main">
+    <a class="back-link" href="/#top">Back to home</a>
+    <header class="blog-heading">
+      <p class="eyebrow">Notes and ideas</p>
+      <h1>Blog</h1>
+      <p>Writing about machine learning, software and retrieval systems.</p>
+    </header>
+
+    {posts.length > 0 ? (
+      <div class="blog-list">
+        {posts.map((post) => (
+          <article class="blog-card">
+            {post.data.cover && <img class="blog-cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} loading="lazy" />}
+            <p class="detail-date"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></p>
+            <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+            <p>{post.data.description}</p>
+            <a class="text-link" href={`/blog/${post.id}/`}>Read post <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="blog-empty">No posts published yet.</p>
+    )}
+  </main>
+  <footer class="site-footer wrap"><span>{profile.name}</span><span>{profile.footerLocation}</span></footer>
+</BaseLayout>

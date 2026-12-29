@@ -1,0 +1,36 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import profile from '../../data/profile.json';
+import { getBlogPosts } from '../../data/blog';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts(true);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<'blog'> }
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, cover, coverAlt } = post.data;
+const formatDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(pubDate);
+---
+
+<BaseLayout title={`${title} | ${profile.name}`} description={description}>
+  <SiteHeader />
+  <main class="wrap blog-main blog-post-main">
+    <a class="back-link" href="/blog/">Back to blog</a>
+    <article class="blog-post">
+      <header class="blog-post-heading">
+        <p class="detail-date"><time datetime={pubDate.toISOString()}>{formatDate}</time></p>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </header>
+      {cover && <img class="blog-post-cover" src={cover} alt={coverAlt ?? ''} />}
+      <div class="blog-content"><Content /></div>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><span>{profile.name}</span><span>{profile.footerLocation}</span></footer>
+</BaseLayout>

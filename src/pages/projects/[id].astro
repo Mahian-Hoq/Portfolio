@@ -2,7 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
-import { profile } from '../../data/profile';
+import profile from '../../data/profile.json';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, category, featured, tools, github, live, problem, approach, role, result, video } = project.data;
+const { title, description, category, featured, tools, github, live, linkedin, cover, coverAlt, problem, approach, role, result, video } = project.data;
 
 const isConfirmed = (value?: string) => Boolean(value?.trim() && !/^TODO(?:\b|:)/i.test(value.trim()));
 const sections = [
@@ -43,7 +43,7 @@ function getYouTubeId(value?: string) {
 }
 
 const youtubeId = getYouTubeId(video);
-const hasDetails = tools.length > 0 || Boolean(github || live);
+const hasDetails = tools.length > 0 || Boolean(github || live || linkedin);
 const layoutClass = sections.length === 0 ? 'project-layout--details-only' : hasDetails ? '' : 'project-layout--single';
 ---
 
@@ -61,15 +61,18 @@ const layoutClass = sections.length === 0 ? 'project-layout--details-only' : has
       <p>{description}</p>
     </header>
 
+    {cover && <img class="project-cover" src={cover} alt={coverAlt ?? `${title} project image`} />}
+
     {youtubeId && (
       <section class="project-video" aria-label={`${title} video explanation`}>
         <div class="video-frame">
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+            data-video-base-src={`https://www.youtube-nocookie.com/embed/${youtubeId}?controls=1&mute=1&playsinline=1`}
+            data-video-autoplay-src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&controls=1&mute=1&playsinline=1`}
             title={`${title} video explanation`}
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
         </div>
@@ -100,9 +103,10 @@ const layoutClass = sections.length === 0 ? 'project-layout--details-only' : has
                 </ul>
               </div>
             )}
-            {(github || live) && (
+            {(github || live || linkedin) && (
               <div class="project-detail-group project-detail-links">
                 <h3>Links</h3>
+                {linkedin && <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>}
                 {github && <a href={github} target="_blank" rel="noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>}
                 {live && <a href={live} target="_blank" rel="noreferrer">Live project <span aria-hidden="true">↗</span></a>}
               </div>
@@ -115,6 +119,20 @@ const layoutClass = sections.length === 0 ? 'project-layout--details-only' : has
 
   <footer class="site-footer wrap">
     <span>{profile.name}</span>
-    <span>Dhaka, Bangladesh</span>
+    <span>{profile.footerLocation}</span>
   </footer>
 </BaseLayout>
+
+<script>
+  const videoFrames = [...document.querySelectorAll<HTMLIFrameElement>('[data-video-base-src]')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const updateVideoPlayback = () => {
+    for (const frame of videoFrames) {
+      const target = reducedMotion.matches ? frame.dataset.videoBaseSrc : frame.dataset.videoAutoplaySrc;
+      if (target && frame.src !== target) frame.src = target;
+    }
+  };
+
+  updateVideoPlayback();
+  reducedMotion.addEventListener('change', updateVideoPlayback);
+</script>

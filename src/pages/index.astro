@@ -5,21 +5,15 @@ import Hero from '../components/Hero.astro';
 import TechStrip from '../components/TechStrip.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { profile } from '../data/profile';
-import { skills } from '../data/skills';
-import { education } from '../data/education';
-import { certificates } from '../data/certificates';
+import profile from '../data/profile.json';
+import skills from '../data/skills.json';
+import education from '../data/education.json';
+import certificates from '../data/certificates.json';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featuredProject = projects.find((project) => project.data.featured);
-const otherProjects = projects.filter((project) => !project.data.featured);
-const skillGroups = [
-  { title: 'Languages', items: skills.languages },
-  { title: 'Machine learning', items: skills.machineLearning },
-  { title: 'Data tools', items: skills.data },
-  { title: 'LLM & RAG', items: skills.llmAndRag },
-  { title: 'Development', items: skills.development },
-];
+const otherProjects = projects.filter((project) => project.id !== featuredProject?.id);
+const skillGroups = skills.filter((group) => Array.isArray(group.items) && group.items.length > 0);
 ---
 
 <BaseLayout title={`${profile.name} | Junior AI Engineer`} description={profile.headline}>
@@ -27,7 +21,7 @@ const skillGroups = [
 
   <main id="top">
     <Hero profile={profile} />
-    <TechStrip />
+    <TechStrip selectedTechnologies={profile.techStrip} cycleSeconds={profile.techCycleSeconds} />
 
     <div class="wrap">
       <section class="section projects-section" id="projects" aria-labelledby="projects-title">
@@ -36,11 +30,11 @@ const skillGroups = [
             <p class="eyebrow">Selected work</p>
             <h2 id="projects-title">Projects</h2>
           </div>
-          <div class="project-filters" role="group" aria-label="Filter projects">
+          {projects.length > 0 && <div class="project-filters" role="group" aria-label="Filter projects">
             <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All</button>
             <button type="button" class="filter-button" data-filter="AI & ML" aria-pressed="false">AI &amp; ML</button>
             <button type="button" class="filter-button" data-filter="Software" aria-pressed="false">Software</button>
-          </div>
+          </div>}
         </div>
 
         {featuredProject && (
@@ -50,13 +44,14 @@ const skillGroups = [
           </div>
         )}
 
-        <div class="project-grid" data-project-grid>
+        {otherProjects.length > 0 && <div class="project-grid" data-project-grid>
           {otherProjects.map((project) => <ProjectCard project={project} />)}
-        </div>
-        <p class="filter-empty" data-filter-empty hidden>No projects in this category yet.</p>
+        </div>}
+        {projects.length === 0 && <p class="project-empty">No projects yet.</p>}
+        {projects.length > 0 && <p class="filter-empty" data-filter-empty hidden>No projects in this category yet.</p>}
       </section>
 
-      <section class="section" id="skills" aria-labelledby="skills-title">
+      {skillGroups.length > 0 && <section class="section" id="skills" aria-labelledby="skills-title">
         <div class="section-heading">
           <p class="eyebrow">Tools &amp; methods</p>
           <h2 id="skills-title">Skills</h2>
@@ -71,10 +66,10 @@ const skillGroups = [
             </article>
           ))}
         </div>
-      </section>
+      </section>}
 
-      <section class="section details-grid" aria-label="Education and certificates">
-        <div id="education" aria-labelledby="education-title">
+      {(education.length > 0 || certificates.length > 0) && <section class:list={['section', 'details-grid', (education.length === 0 || certificates.length === 0) && 'details-grid--single']} aria-label="Education and certificates">
+        {education.length > 0 && <div id="education" aria-labelledby="education-title">
           <div class="section-heading">
             <p class="eyebrow">Learning</p>
             <h2 id="education-title">Education</h2>
@@ -89,9 +84,9 @@ const skillGroups = [
               </article>
             ))}
           </div>
-        </div>
+        </div>}
 
-        <div id="certificates" aria-labelledby="certificates-title">
+        {certificates.length > 0 && <div id="certificates" aria-labelledby="certificates-title">
           <div class="section-heading">
             <p class="eyebrow">Recognition</p>
             <h2 id="certificates-title">Certificates</h2>
@@ -104,8 +99,8 @@ const skillGroups = [
               </article>
             ))}
           </div>
-        </div>
-      </section>
+        </div>}
+      </section>}
 
       <section class="section contact-section" id="contact" aria-labelledby="contact-title">
         <div>
@@ -124,7 +119,7 @@ const skillGroups = [
 
   <footer class="site-footer wrap">
     <span>{profile.name}</span>
-    <span>Dhaka, Bangladesh</span>
+    <span>{profile.footerLocation}</span>
   </footer>
 </BaseLayout>
 

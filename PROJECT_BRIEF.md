@@ -32,7 +32,7 @@ Inspired by the principles of fi.amanillah.com; do not copy its layout details, 
 
 Use #916B60 for the portrait spotlight, borders and decorative shapes, not small text. Links and keyboard focus indicators must retain strong contrast on every block.
 
-- Hero, desktop: greeting and intro left, portrait middle, quick facts right. Phone: greeting, portrait, facts. Place Download CV beneath quick facts as a wide frosted glass icon card with a blur fallback; hide it when `public/cv.pdf` is missing. Hover and keyboard focus brighten its fill and border and move the download icon down slightly; reduced motion disables that movement.
+- Hero, desktop: greeting and intro left, portrait middle, quick facts right. Phone: greeting, portrait, facts. Place Download CV beneath quick facts as a wide frosted glass icon card with a blur fallback; read its CMS-selected public path and hide it when the path is empty or its file is missing. Read the portrait from its CMS-selected public path and hide it when unavailable. Hover and keyboard focus brighten the button fill and border and move the download icon down slightly; reduced motion disables that movement.
 - Heading: “Hi, I'm Mahian Hoq Mozumder.” Below it, show “I'm a” followed by “Junior AI/ML Engineer,” “LLM & RAG Developer” and “Software Engineer” in turn. Hold each about four seconds with a 1.5 second scramble between titles; reserve width to prevent layout shift, keep “I'm a” and the title on one line on desktop and tablet, use pure white with a soft white glow for the changing title in dark mode and #60433D with a subtle glow in light mode, and expose one stable title to screen readers.
 - Place a six-cell technology strip directly below the hero, with four cells on phones. Choose unique technologies from Python, LangChain, FastAPI, React, Node.js, MySQL, Supabase, Git, Java, JavaScript, Pandas and Scikit-learn, and show inline SVG logos with their names. Use the OpenJDK logo for Java. Smoothly replace one random cell about every three seconds, including its logo. Pause changes on hover and while the tab is hidden. The portrait rests on the strip's top line on desktop.
 - Draw the fixed dot grid on one canvas behind the page content. Random grid dots fade down and back at their original positions and size; do not add separate sparkle dots or brighten dots above the base grid. Reduced motion keeps the grid still.
@@ -47,11 +47,15 @@ Use #916B60 for the portrait spotlight, borders and decorative shapes, not small
 - Blog index and one page per published post. Draft posts must not appear in the index or have generated public pages.
 
 ## Stage 4: Pages CMS and blog
-- Configure Pages CMS with a root `.pages.yml` for project, profile and blog post editing.
-- Forms support image uploads and optional project video, GitHub and live links. Missing optional links are valid.
-- Store editable content as JSON or Markdown where needed; keep Astro content collections compatible with the current Astro configuration.
-- Blog posts use Markdown and have an explicit draft status. Drafts are excluded from the public list and static routes.
-- Use Pages CMS's existing GitHub authentication and repository workflow. Do not add custom login, tokens, or base64 image storage.
+- Configure Pages CMS with a root `.pages.yml` for projects, profile, skills, education, certificates and blog post editing.
+- Keep project records in Markdown. Pages CMS can create, edit and delete them. Editing an existing title must not rename its file or change its project URL; new project filenames are generated from the title and create their own static detail pages. Preserve all project front matter and Markdown body fields in the CMS form. Fields include title/summary, problem, approach, role, result, tools, YouTube, GitHub, live and LinkedIn links, project image and alt text, category, featured and order. All links are optional. Project detail pages show tools and any saved links.
+- YouTube project embeds use youtube-nocookie.com with controls. Autoplay is muted and disabled when reduced motion is preferred.
+- Store profile, skills, education and certificate data in editable JSON files. The profile includes the name, greeting, intro, role titles and timing, quick fact labels and values, social links, footer location, technology strip pool and cycle timing. Skills are ordered group objects with ordered editable skill lists; groups and individual skills can be added, edited, deleted and reordered.
+- Restrict technology choices to the supported inline-logo set: Python, LangChain, FastAPI, React, Node.js, MySQL, Supabase, Git, Java (OpenJDK logo), JavaScript, Pandas and Scikit-learn. Keep at least seven selected so the six-cell desktop/four-cell phone strip can rotate to a technology that is not showing.
+- Project and blog cover uploads, portrait uploads and public CV uploads are CMS image/file fields. Save selected public paths in Markdown or profile JSON and have the site read those paths; do not rely on fixed upload filenames. Hide the portrait or CV when its selected file is missing.
+- Blog posts use Markdown and have an explicit `draft` or `published` status. New posts default to draft. Drafts are excluded from the public list and static routes; show the Blog header link only when a post is published.
+- If projects, skill groups, education or certificates are deleted, omit empty visual sections or columns and keep the build valid.
+- Use Pages CMS's existing GitHub workflow. Do not add custom login, tokens, or base64 file storage. Keep the site static with no server adapter.
 - Preserve every existing content field in the CMS forms so edits do not drop data. Do not expose TODO text in rendered pages.
 
 ## Content

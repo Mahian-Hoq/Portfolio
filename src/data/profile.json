@@ -1,0 +1,40 @@
+{
+  "name": "Mahian Hoq Mozumder",
+  "greeting": "Hi, I'm",
+  "intro": "Building practical machine learning tools and thoughtful retrieval experiences.",
+  "headline": "Junior AI Engineer, LLM & RAG applications and machine learning.",
+  "roleTitles": [
+    "Junior AI/ML Engineer",
+    "LLM & RAG Developer",
+    "Software Engineer"
+  ],
+  "roleHoldSeconds": 4,
+  "roleScrambleMs": 1500,
+  "techCycleSeconds": 3,
+  "quickFacts": [
+    { "label": "Location", "value": "Dhaka" },
+    { "label": "Focus", "value": "RAG and LLM apps" },
+    { "label": "Degree", "value": "SWE (Data Science)" },
+    { "label": "CGPA", "value": "3.72/4.00" }
+  ],
+  "techStrip": [
+    "Python",
+    "LangChain",
+    "FastAPI",
+    "React",
+    "Node.js",
+    "MySQL",
+    "Supabase",
+    "Git",
+    "Java",
+    "JavaScript",
+    "Pandas",
+    "Scikit-learn"
+  ],
+  "email": "mahianhoque25@gmail.com",
+  "github": "https://github.com/Mahian-Hoq",
+  "linkedin": "https://www.linkedin.com/in/mahian-hoq-111975265",
+  "footerLocation": "Dhaka, Bangladesh",
+  "portraitPath": "/images/portrait.webp",
+  "cvPath": "/cv.pdf"
+}
